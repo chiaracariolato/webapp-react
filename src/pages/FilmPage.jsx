@@ -18,17 +18,18 @@ const FilmPage = () => {
 
     useEffect(fetchFilm, []);
 
-
     const renderReviews = () => {
-        return film.reviews?.map((review) => <ReviewCard key={review.id} review={review} />)
+        return film?.reviews?.map((review) => <ReviewCard key={review.id} review={review} />)
     }
 
     return (
         <>
             <header id="film">
-                <div className="d-flex mb-3">
-                    {film?.image && <img src={film?.image} alt={film?.title} />}
-                </div>
+
+                {film?.image && <div className="d-flex mb-3">
+                    <img src={film?.image} alt={film?.title} />
+                </div>}
+
                 <h1>{film?.title}</h1>
                 <h3>{film?.director}</h3>
                 <p>{film?.abstract}</p>
